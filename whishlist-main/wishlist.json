@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Foo",
+        "description": "Bar",
+        "category": "Baz",
+        "status": "Wishlist",
+        "image_url": "https://example.com/image.jpg",
+        "link_url": "https://example.com",
+        "timeframe": "2024-06-01",
+        "priority": 1,
+        "date_added": "2024-06-01"
+    }
+
+]

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Wishlist Home{% endblock %}
+
+{% block content %}
+<form method="post" style="margin-bottom: 2rem;">
+    <fieldset>
+        <legend>Add new item</legend>
+        <label>Title: <input type="text" name="title"></label><br>
+        <label>Description: <input type="text" name="description"></label><br>
+        <label>Category: <input type="text" name="category"></label><br>
+        <label>Status: <input type="text" name="status"></label><br>
+        <label>Image URL: <input type="url" name="image_url"></label><br>
+        <label>Link URL: <input type="url" name="link_url"></label><br>
+        <label>Timeframe: <input type="date" name="timeframe"></label><br>
+        <label>Priority: <input type="number" name="priority" min="0"></label><br>
+        <label>Date added: <input type="date" name="date_added"></label><br>
+        <button type="submit">Add</button>
+    </fieldset>
+</form>
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Image</th>
+            <th>Link</th>
+            <th>Timeframe</th>
+            <th>Priority</th>
+            <th>Date Added</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.status }}</td>
+            <td>{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}">{% endif %}</td>
+            <td>{% if item.link_url %}<a href="{{ item.link_url }}">Link</a>{% endif %}</td>
+            <td>{{ item.timeframe }}</td>
+            <td>{{ item.priority }}</td>
+            <td>{{ item.date_added }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
